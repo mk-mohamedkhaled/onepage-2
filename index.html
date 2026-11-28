@@ -76,6 +76,11 @@ em{font-style:normal}
 .mn nav a:hover{color:var(--lemon);padding-inline-start:.3em}
 .mo .mn nav a{opacity:1;transform:none}
 .mo .mn nav a:nth-child(1){transition-delay:.22s}.mo .mn nav a:nth-child(2){transition-delay:.28s}.mo .mn nav a:nth-child(3){transition-delay:.34s}.mo .mn nav a:nth-child(4){transition-delay:.4s}.mo .mn nav a:nth-child(5){transition-delay:.46s}.mo .mn nav a:nth-child(6){transition-delay:.52s}
+.mn nav,.mn-f{position:relative;z-index:1}
+.mn-m{position:absolute;inset-inline-end:clamp(40px,9vw,150px);top:50%;width:min(46vh,34vw);aspect-ratio:1;fill:rgba(103,97,255,.1);stroke:rgba(253,247,231,.2);stroke-width:.4;transform:translateY(-50%) rotate(-16deg) scale(.84);opacity:0;transition:opacity .7s .25s,transform 1.5s var(--eo) .2s;pointer-events:none}
+.mo .mn-m{opacity:1;transform:translateY(-50%) rotate(-8deg)}
+@media (max-width:960px){.mn-m{top:66%;width:min(46vw,380px);inset-inline-end:8vw}}
+@media (max-width:640px){.mn-m{display:none}}
 .mn-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .mn-f div{display:flex;gap:10px;flex-wrap:wrap}
 
@@ -173,27 +178,6 @@ html.done .pre,html.done .iris,html.done .ib,html:not(.js) .pre,html:not(.js) .i
 .hc .pays span{display:grid;opacity:1}
 .k5 .hc-i>span{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;opacity:1;color:var(--lemon);line-height:1}.k5 .ico{font-size:19px}
 .js .hero:not(.in) .hero-c,.js .hero:not(.in) .hv,.js .hero:not(.in) .sl{visibility:hidden}
-
-/* ---------- تعليمات السكرول للزائر (النص والأيقونة حسب الجهاز) ---------- */
-.hint{display:inline-flex;align-items:center;height:44px;padding:0 18px 0 15px;border-radius:99px;background:var(--lemon);color:var(--ink);font-weight:800;font-size:14.5px;line-height:1;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.34);pointer-events:none}
-.hint span{display:inline-flex;align-items:center;gap:10px}
-.hint .t{display:none}
-@media (hover:none),(pointer:coarse){.hint .d{display:none}.hint .t{display:inline-flex}}
-/* أيقونة الماوس (كمبيوتر) */
-.ms{position:relative;flex:none;width:17px;height:26px;border:2.2px solid currentColor;border-radius:10px}
-.ms::after{content:"";position:absolute;left:50%;top:4px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:msw 1.5s ease-in-out infinite}
-@keyframes msw{0%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:0}100%{opacity:0}}
-/* أيقونة السحب (موبايل وتابلت) */
-.sw{position:relative;flex:none;width:16px;height:24px}
-.sw::before,.sw::after{content:"";position:absolute;left:3px;width:9px;height:9px;border-left:2.6px solid currentColor;border-top:2.6px solid currentColor;rotate:45deg;animation:swu 1.4s ease-in-out infinite}
-.sw::before{top:4px}.sw::after{top:13px;animation-delay:.2s}
-@keyframes swu{0%{opacity:0;translate:0 6px}45%{opacity:1}100%{opacity:0;translate:0 -6px}}
-/* في أول الصفحة: ثابتة تحت في النص، وبتختفي أول ما الزائر يتحرك */
-.hint-f{position:fixed;z-index:45;left:50%;bottom:clamp(16px,3.6vh,32px);transform:translateX(-50%);transition:opacity .45s,transform .6s var(--e)}
-html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-50%,26px)}
-/* جوه المشاهد اللي بتثبت: فوق في النص */
-.hint-s{position:absolute;z-index:6;top:clamp(70px,10vh,98px);left:50%;transform:translateX(-50%);height:40px;font-size:13.5px}
-.hx-s .hint-s{display:none}.hx.on .hx-s .hint-s{display:inline-flex}
 
 /* ---------- شريط الكلمات ---------- */
 .band{position:relative;margin:clamp(18px,3vw,44px) -4vw;padding:clamp(14px,2vw,26px) 0;overflow:hidden;rotate:-2deg;direction:ltr;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1.2vw,16px)}
@@ -491,7 +475,25 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
   .k3 .hc-i,.k4 .hc-i{font-size:13.5px;padding:12px 13px 11px}.k5 .hc-i{padding:12px 13px}
   .k5{right:6%}.k4{top:35%}
 }
-@media (max-width:960px){.hint-s{top:64px;height:36px;font-size:13px;padding:0 14px 0 12px}.how-g{padding-top:104px}.ring{margin-top:56px}}
+/* ---------- التابلت بس: المشاهد اللي بتثبت تملى الشاشة ---------- */
+@media (min-width:641px) and (max-width:960px){
+  .stage{height:clamp(440px,54svh,680px)}
+  .pg{zoom:1.3}
+  .sc,.tc{font-size:15px;padding:12px 15px 11px;border-radius:14px}.sc .ico,.tc .ico{font-size:18px}
+  .steps{min-height:150px}
+  .who-s{--cw:min(54vw,430px);--chh:clamp(520px,56svh,620px)}
+  .dk{padding:28px 28px 30px}.dk h3{font-size:25px}.dk p{font-size:16.5px}.dk h4{font-size:15px}.tags span{font-size:13.5px;padding:8px 12px 7px}
+}
+/* ---------- الموبايل: لمسات المشاهد اللي بتثبت ---------- */
+@media (max-width:640px){
+  .pg{width:min(240px,70%)}
+  .ring{margin-top:-14px}.ring-d{bottom:86px}
+}
+/* الموبايلات القصيرة: المسرح أقصر والكلام يخلص قبل زراير الدوك */
+@media (max-width:640px) and (max-height:620px){
+  .how-s{align-items:start}.how-g{padding-top:72px}.stage{height:232px}.steps{min-height:0}
+  .ring-d{display:none}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -544,8 +546,7 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
   <div class="pre-n" aria-hidden="true"><b id="preN">0</b><span>%</span></div>
 </div>
 <i class="pbar" id="prog" aria-hidden="true"></i>
-<!-- تعليمات للزائر: بتتغير حسب الجهاز -->
-<span class="hint hint-f" id="hint0"><span class="d"><i class="ms"></i>مرّر لتحت</span><span class="t"><i class="sw"></i>اسحب لفوق</span></span>
+
 
 <!-- الهيدر والمنيو -->
 <header class="hd" id="hd">
@@ -561,6 +562,7 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
   </div>
 </header>
 <div class="mn" id="mn" aria-hidden="true">
+  <svg class="mn-m" viewBox="0 0 124.73 124.73" aria-hidden="true"><path d="M103.7 102.19C103.7 103.02 103.02 103.7 102.19 103.7L22.54 103.7C21.71 103.7 21.03 103.02 21.03 102.19L21.03 22.54C21.03 21.7 21.71 21.03 22.54 21.03L102.19 21.03C103.02 21.03 103.7 21.7 103.7 22.54L103.7 102.19M122.29 34.1L90.63 2.44C89.07 0.88 86.96 0 84.75 0L54.91 0L40.78 0L4.88 0C2.18 0 0 2.18 0 4.88L0 40.78L0 48.35L0 84.75C0 86.96 0.88 89.07 2.44 90.63L34.1 122.29C35.66 123.85 37.77 124.73 39.98 124.73L62.36 124.73L83.94 124.73L119.85 124.73C122.54 124.73 124.73 122.54 124.73 119.85L124.73 83.94L124.73 66.65L124.73 39.98C124.73 37.77 123.85 35.65 122.29 34.1z"/></svg>
   <nav>
     <a href="#how"><b>01</b>كيف يشتغل</a>
     <a href="#who"><b>02</b>من يستفيد</a>
@@ -615,7 +617,7 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
     <h2 class="h" data-w>كيف يشتغل <em>ون بيج؟</em></h2>
     <p class="lead" data-f>مع ون بيج، تقدر تجمع كل خطوات مشروعك في منصة وحدة؛ من تجهيز منتجاتك وعرضها، إلى التسويق لها وبيعها وتقديمها لعملائك.</p>
   </header></div>
-  <div class="how-x" id="howX"><div class="how-s"><span class="hint hint-s"><span class="d"><i class="ms"></i>كمّل التمرير وشوف الخطوات</span><span class="t"><i class="sw"></i>كمّل السحب وشوف الخطوات</span></span><div class="w how-g">
+  <div class="how-x" id="howX"><div class="how-s"><div class="w how-g">
     <ol class="steps" id="steps">
       <li class="on"><b>1</b><div><h3>جهّز اللي بتقدمه</h3><div class="x"><p>سواء كانت دورات تدريبية، جلسات استشارية، خدمات، أو منتجات رقمية، ابدأ بتحويل معرفتك وخبراتك إلى شي يقدر جمهورك يستفيد منه ويشتريه.</p></div></div></li>
       <li><b>2</b><div><h3>أنشئ صفحتك الخاصة</h3><div class="x"><p>واعرض منتجاتك وخدماتك في صفحة تعكس هويتك لجمهورك بطريقة واضحة وسهلة الوصول.</p></div></div></li>
@@ -653,7 +655,7 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
     <h2 class="h" data-w>من يقدر يستفيد من <em>ون بيج؟</em></h2>
     <p class="lead" data-f>أي مؤثر عالسوشال ميديا كهاوي أو كخبير يقدر يستفيد من ون بيج.</p>
   </header></div>
-  <div class="who-x" id="whoX"><div class="who-s"><span class="hint hint-s"><span class="d"><i class="ms"></i>مرّر عشان تلف الكروت</span><span class="t"><i class="sw"></i>اسحب عشان تلف الكروت</span></span>
+  <div class="who-x" id="whoX"><div class="who-s">
     <div class="ring" id="ring"><div class="ring-t" id="ringT">
       <figure class="dk dk-ph"><img src="assets/p-trio.jpg" alt="صنّاع محتوى" loading="lazy"></figure>
     <article class="dk c-purple"><i class="dk-i"><svg class="ico"><use href="#i-users"/></svg></i><h3>صنّاع المحتوى والمؤثرين</h3><p>لصنّاع المحتوى اللي يحوّلون تفاعل جمهورهم إلى مصدر دخل، بعيدًا عن الاعتماد على الإعلانات والتعاونات التجارية فقط.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>المنتجات الرقمية</span><span>المحتوى الحصري</span><span>الاستشارات</span><span>الخدمات الخاصة</span></div></article>
@@ -678,7 +680,7 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
       <p data-f>من هنا استلهمنا فكرة ون بيج وأطلقنا منصة تجمع منتجاتك الرقمية وخدماتك وحجوزاتك ومدفوعاتك وإدارة العمليات في مكان واحد، عشان يكون البيع أسهل عليك والشراء أوضح لعملاءك.</p>
     </div>
   </div>
-  <div class="hx" id="hx"><div class="hx-s"><span class="hint hint-s"><span class="d"><i class="ms"></i>مرّر عشان تتحرك اللوحات</span><span class="t"><i class="sw"></i>اسحب عشان تتحرك اللوحات</span></span><div class="hx-t" id="hxT">
+  <div class="hx" id="hx"><div class="hx-s"><div class="hx-t" id="hxT">
     <article class="rp rp-ph c-ink">
       <figure><img src="assets/p-radio.jpg" alt="" loading="lazy"><figcaption>كيف يشتري منك؟</figcaption></figure>
       <div class="rp-c"><b class="rp-n">01</b><h3>جمهورك يعرفك. بس هل يعرف كيف يشتري منك؟</h3><p>الجمهور يتابع محتواك، يتسألك عن خدماتك، ومهتم باللي تقدمه. بس إذا قرر أحد يشتري منك يلقى صعوبة أو تأخير وتنلغي العملية.</p><p class="st">ون بيج، يسهل الخطوات لك ولجمهورك. يعني نعين ونعاون.</p></div>
@@ -881,7 +883,7 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
   $$('a',mn).forEach(function(a){a.addEventListener('click',function(){menu(false)})});
   D.addEventListener('keydown',function(e){if(e.key==='Escape') menu(false)});
   var tk=false;
-  function onScroll(){tk=false; var y=W.scrollY||0; R.classList.toggle('dk-on',y>W.innerHeight*1.2); R.classList.toggle('scd',y>70)} // scd = الزائر بدأ يتحرك، فتعليمة البداية تختفي
+  function onScroll(){tk=false; R.classList.toggle('dk-on',(W.scrollY||0)>W.innerHeight*1.2)}
   W.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true}); onScroll();
 
   /* ---------- شريط الكلمات ---------- */
@@ -901,6 +903,9 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
   });
 
   /* لو GSAP ماحمّلش: نعرض كل حاجة ثابتة */
+  // الموبايل: ماكيت الصفحة يتصغّر لحد ما يبان كله جوه المسرح (مايتقصش من فوق وتحت)
+  function fitPg(){var st=$('#stage'), pg=st&&$('.pg',st); if(!pg) return; pg.style.scale=''; if(W.innerWidth>640) return; var k=(st.clientHeight-34)/(pg.offsetHeight*1.05); if(k<1) pg.style.scale=k.toFixed(3)}
+  fitPg(); onW(fitPg); if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fitPg);
   function noMotion(){ var st=$('#stage'); for(var k=1;k<=3;k++) st.classList.add('s'+k); $$('#steps li').forEach(function(l){l.classList.add('on')}); $$('.dk').forEach(function(c){c.classList.add('on')}) }
 
   /* ================= الحركة المربوطة بالسكرول ================= */
@@ -932,7 +937,7 @@ html:not(.done) .hint-f,.scd .hint-f,.mo .hint-f{opacity:0;transform:translate(-
       // مع السكرول: كل قطعة بتتحرك بسرعة مختلفة (عمق)، والكلام بيهدى ويطلع
       var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.5}});
       tl.to(c,{yPercent:-14,opacity:.15,duration:1},0).to(box,{rotateX:14,duration:1},0);
-      cards.forEach(function(el){tl.to(el,{y:function(){return -(+el.dataset.d)*W.innerHeight*.42},duration:1},0)});
+      cards.forEach(function(el){tl.to(el,{y:function(){return -(+el.dataset.d)*W.innerHeight*(small()?-.1:.42)},duration:1},0)});
       sls.forEach(function(el){tl.to(el,{y:function(){return -(+el.dataset.d)*W.innerHeight*.6},rotate:(+el.dataset.d)*40,duration:1},0)});
       // الكمبيوتر: التكوين بيميل مع حركة الماوس
       if(fine){ var rx=gsap.quickTo(box,'rotationY',{duration:.8,ease:'power3'}), ry=gsap.quickTo(box,'x',{duration:.8,ease:'power3'});
